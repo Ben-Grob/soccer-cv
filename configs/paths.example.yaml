@@ -1,0 +1,4 @@
+# Copy to configs/paths.local.yaml (ignored by Git) and edit for this machine.
+# Both folders must be absolute paths outside the repository.
+data_root: /absolute/path/to/soccer-cv-storage/data
+output_root: /absolute/path/to/soccer-cv-storage/outputs

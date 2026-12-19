@@ -1,0 +1,32 @@
+# One environment for the Mac and the cluster.
+#   conda env create -f environment.yml
+#   conda activate soccer-cv
+# PyTorch comes from conda-forge, which picks a CPU/Metal or CUDA build for the
+# machine it is solved on. See docs/development/setup.md before creating it on
+# a cluster login node, which may have no visible GPU.
+name: soccer-cv
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  # Core
+  - numpy
+  - pandas
+  - pyyaml
+  # Video and vision
+  - ffmpeg
+  - opencv
+  - pytorch
+  - torchvision
+  # Exploration
+  - matplotlib
+  - jupyterlab
+  # Dataset download
+  - huggingface_hub
+  # Development
+  - pytest
+  - ruff
+  - pip:
+      - -e .

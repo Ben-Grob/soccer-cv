@@ -1,0 +1,79 @@
+# This repo is PUBLIC. Data, video, weights and secrets never go in Git.
+# Directory patterns start with "/" so they match only the repo root:
+# a bare "data/" would also hide docs/data/.
+
+# Data and generated artifacts (they belong in external storage)
+/data/
+/datasets/
+/models/
+/checkpoints/
+/outputs/
+/runs/
+/wandb/
+/mlruns/
+/logs/
+slurm-*.out
+slurm-*.err
+
+# Video, wherever it is
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.m4v
+*.webm
+*.mts
+
+# Arrays, tables and archives
+*.npy
+*.npz
+*.parquet
+*.arrow
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.tar
+*.tar.*
+*.tgz
+*.zip
+*.7z
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.safetensors
+*.weights
+
+# Secrets and machine-specific files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.local.yaml
+*.local.md
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
