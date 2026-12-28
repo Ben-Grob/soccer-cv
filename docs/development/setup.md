@@ -9,7 +9,7 @@
    cp configs/paths.example.yaml configs/paths.local.yaml
    ```
 3. Edit `configs/paths.local.yaml`.
-4. Run `pytest` and `ruff check .`
+4. Run `pytest`, `ruff check .` and `ruff format .` (run `ruff format .` before each commit so the layout stays consistent)
 
 In VS Code, open the repo folder, install the Python extension, and pick the `soccer-cv` interpreter with **Python: Select Interpreter**.
 

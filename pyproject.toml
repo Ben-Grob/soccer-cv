@@ -8,7 +8,13 @@ version = "0.1.0"
 description = "Game-state and event annotation from panoramic soccer video"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["pyyaml>=6"]
+dependencies = [
+    "pyyaml>=6",
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "huggingface_hub",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]

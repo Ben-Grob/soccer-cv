@@ -1,7 +1,7 @@
 # Data
 
-- [soccertrack-v2.md](soccertrack-v2.md): the first dataset, its formats and known traps
-- [dataset-template.md](dataset-template.md): checklist to fill in for any new dataset
+- [datasets/](datasets/): one document per dataset, with its formats and known traps. [soccertrack-v2.md](datasets/soccertrack-v2.md) is the first.
+- [dataset-template.md](dataset-template.md): checklist to fill in for any new dataset, saved as `datasets/<name>.md`
 
 | Dataset | Use | Status |
 |---|---|---|
@@ -9,14 +9,7 @@
 | Team footage | Possible later test of transfer | Access not yet granted |
 
 ## Storage
-Data lives outside the repo. Each machine sets its location in `configs/paths.local.yaml`:
-```text
-<data_root>/
-  soccertrack-v2/     Downloaded files, never edited
-  <dataset>-derived/  Anything we compute from them
-<output_root>/
-  <experiment-id>/    Predictions, checkpoints, logs, figures
-```
+Data lives outside the repo. The folder layout is in [architecture.md](../development/architecture.md#storage-layout-on-clipper), and each machine's paths go in `configs/paths.local.yaml`.
 
 ## Provenance
 For each download, record the source, revision, date and licence. For each derived file, record the script, config and commit that made it.

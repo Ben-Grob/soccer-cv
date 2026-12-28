@@ -8,4 +8,4 @@ Covers datasets, annotation formats, storage, licences and permissions. This fol
 - Split by match, never by frame or clip, so the same match can't be in both training and test.
 - State units, origin, axis directions, frame base (0 or 1) and frame rate for every format.
 - Never commit samples of real annotations or frames. Use small made-up fixtures in tests.
-- Never copy team footage or send it anywhere without Ben's approval.
+- Never copy team footage or send it anywhere without the developer's approval.

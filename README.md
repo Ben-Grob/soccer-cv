@@ -11,20 +11,7 @@ It builds on [SoccerTrack v2](https://github.com/AtomScott/SoccerTrack-v2) by At
 **Status:** the repository is scaffolded. No models have been trained and there are no results yet.
 
 ## Layout
-```text
-src/soccercv/   Python package
-tests/          Tests
-configs/        Path template and experiment configs
-scripts/        Command-line entry points
-slurm/          Cluster job scripts
-notebooks/      Exploration
-docs/
-  research/            Questions, papers, methods
-  data/                Datasets, formats, storage
-  development/         Setup, architecture, cluster
-  analysis/            Evaluation and experiment log
-  project-management/  Decisions and roadmap
-```
+The folder layout is described in [docs/development/architecture.md](docs/development/architecture.md).
 
 ## Setup
 ```bash

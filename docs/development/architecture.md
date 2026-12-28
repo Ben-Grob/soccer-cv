@@ -12,13 +12,46 @@ Each stage reads a documented format and writes a documented format, so one mode
 | Events | Detects and classifies actions | Time, class, player |
 | Evaluation | Compares with annotations | Metrics and error analysis |
 
-These become modules in `src/soccercv/` as each one is needed. So far only `paths.py` exists.
+These become modules in `src/soccercv/` as each one is needed. Folders are created when the code that needs them is written, not in advance. So far only `paths.py` exists.
 
-## Rules
-- Keep the original frame index and the half with every record.
-- Use one internal convention: metres, origin at the pitch centre, 0-based frames within a half. Convert when loading a dataset.
-- Keep raw detections, tracks and calibrated positions as separate outputs.
-- Keep confidence values. Never fill gaps silently.
-- Put code for a specific external model behind a small adapter.
-- Make every stage runnable on a short clip.
-- Save the config and commit with every output.
+The design rules for these stages are in [src/CLAUDE.md](../../src/CLAUDE.md).
+
+## Repo layout
+
+```text
+src/soccercv/
+  paths.py                       storage locations (exists)
+  datasets/soccertrack_v2/       loader and split handling (week 2)
+                                 stage modules from the table above, added when needed
+tests/                           pytest tests, one folder per src folder, with made-up fixtures only (tests/fixtures/, added with the first loader)
+configs/
+  paths.example.yaml             template for paths.local.yaml
+  paths.local.yaml               this machine, ignored by Git
+  datasets/soccertrack-v2.yaml   pinned revision and match split (added once the revision is pinned)
+  experiments/                   one file per run, named by its run ID
+scripts/                         thin command-line entry points
+slurm/                           cluster job scripts
+notebooks/                       exploration, outputs cleared
+docs/
+  research/                      questions, papers, methods
+  data/                          storage, permissions, and one file per dataset in datasets/
+  data/datasets/soccertrack-v2.md   the first dataset, its formats and known traps
+  development/                   setup, architecture, cluster
+  analysis/                      evaluation and experiment log
+  project-management/            decisions, open questions, roadmap
+```
+
+## Storage layout on Clipper
+
+The real path goes in `hpc.local.md` and `configs/paths.local.yaml`, never in the repo. The project has no backups, so copy any output worth keeping somewhere else.
+
+```
+<project folder>/soccer-cv/
+├── data/                                   data_root
+│   ├── soccertrack-v2/<revision>/          downloaded files, read-only
+│   └── derived/soccertrack-v2/<revision>/  anything computed from the data: clips, frames, caches
+├── outputs/                                output_root: one folder per run, named by run ID (e.g. 20270105-1432-gs-baseline)
+├── cache/huggingface/                      HF_HOME, so downloads don't fill the 50 GB home folder
+├── envs/                                   conda environments, also kept out of home
+└── reference/SoccerTrack-v2/               the authors' code, with its own uv environment
+```

@@ -11,7 +11,7 @@ Event data says what players do. Tracking data says where everyone is. Tracking 
 Wide, stable footage matters because broadcast video cuts away, zooms, and leaves players out of frame, which breaks continuous tracking.
 
 ## Starting point
-SoccerTrack v2 provides panoramic video with game-state and event annotations on the same matches. That allows training and evaluation now, while access to team footage is still being arranged. See `../data/soccertrack-v2.md`.
+SoccerTrack v2 provides panoramic video with game-state and event annotations on the same matches. That allows training and evaluation now, while access to team footage is still being arranged. See `../data/datasets/soccertrack-v2.md`.
 
 ## Research question (draft)
 How well can player positions, velocities and events be recovered from panoramic footage, and how much does the recovered spatial information help event detection?

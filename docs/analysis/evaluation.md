@@ -10,7 +10,7 @@ Draft. Fix the protocol before the first result that counts.
 | Velocity | Error in m/s against a smoothed reference | No ground truth exists, so state how the reference was made |
 | Events | mAP at 1 s and 5 s tolerance, per class | Report with and without the ball track |
 
-Published baselines are in `../research/notes.md`. Dataset splits and limits are in `../data/soccertrack-v2.md`.
+Published baselines are in `../research/notes.md`. Dataset splits and limits are in `../data/datasets/soccertrack-v2.md`.
 
 ## Checklist for a result
 - [ ] Split by match, and named

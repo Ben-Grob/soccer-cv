@@ -1,4 +1,7 @@
-# One environment for the Mac and the cluster.
+# Conda environment for the Mac and the cluster. Holds the things pip cannot
+# install well: Python itself, PyTorch, and the video libraries.
+# Python packages the code imports are listed in pyproject.toml, and this file
+# installs them with "pip install -e .[dev]" at the end.
 #   conda env create -f environment.yml
 #   conda activate soccer-cv
 # PyTorch comes from conda-forge, which picks a CPU/Metal or CUDA build for the
@@ -9,24 +12,14 @@ channels:
   - conda-forge
   - nodefaults
 dependencies:
-  - python=3.12
+  - python=3.12.3
   - pip
-  # Core
-  - numpy
-  - pandas
-  - pyyaml
   # Video and vision
   - ffmpeg
   - opencv
   - pytorch
   - torchvision
-  # Exploration
-  - matplotlib
+  # Notebooks
   - jupyterlab
-  # Dataset download
-  - huggingface_hub
-  # Development
-  - pytest
-  - ruff
   - pip:
-      - -e .
+      - -e .[dev]
