@@ -1,0 +1,18 @@
+# SoccerTrack v2: pinned revision and match split.
+# Read by code and tests. Docs link here instead of repeating these values.
+# See docs/data/datasets/soccertrack-v2.md and docs/project-management/decisions.md.
+
+dataset_id: soccertrack-v2
+source: https://huggingface.co/datasets/atomscott/soccertrack-v2
+
+# Found 2026-12-28 as the newest commit on the Hugging Face dataset page. Not yet downloaded.
+# The download must use this exact ID, and the files must be checked against it.
+revision: 325bd4c57ee8e135ab652f3921d274526ada496b
+
+# Match split taken from the authors' baseline config (AtomScott/SoccerTrack-v2,
+# baselines/gsr/config.yaml, commit a752d29). Split by match only, never by frame or clip.
+split_source: "authors' baselines/gsr/config.yaml, commit a752d29"
+split:
+  train: [117092, 117093, 118575, 118576, 118577, 128058, 132877]
+  val: [118578]
+  test: [128057, 132831]

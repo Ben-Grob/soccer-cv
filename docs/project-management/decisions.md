@@ -23,6 +23,9 @@
 | 2026-12-28 | Python 3.12.3, pinned in `environment.yml` to match the HPC | Same interpreter on the Mac and the cluster |
 | 2026-12-28 | `environment.yml` holds Python, PyTorch and video libraries. `pyproject.toml` holds every Python package the code imports, plus the dev tools and their settings. `environment.yml` installs the package with `pip install -e .[dev]`. | One place for each package version, so the two files cannot drift apart |
 | 2026-12-28 | Repo stays public, as confirmed by the developer | The developer's choice, as in the 2026-12-19 row. The university IP question stays open for the `LICENSE` file. |
+| 2026-12-28 | Main split is the authors' split from their baseline config (commit `a752d29`): train 117092, 117093, 118575, 118576, 118577, 128058, 132877; validation 118578; test 128057 and 132831. It is stored in `configs/datasets/soccertrack-v2.yaml`. This replaces the 2026-12-27 paper split. The five-fold protocol is still used for the paper's event results, and results must say which protocol was used. | The developer chose the authors' split and wants one split used everywhere. It can be checked without the footage, and the supervisor's confirmation is no longer needed. |
+| 2026-12-28 | SoccerTrack v2 is pinned to Hugging Face commit `325bd4c57ee8e135ab652f3921d274526ada496b`, the newest commit on 2026-12-28. The download must request this exact commit, and its files must be checked against it. The paper's "v1.2" is not yet matched to a commit. | A pinned commit lets every result be traced to the same labels. The paper's version label is not a commit ID, so the link is still unconfirmed. |
+| 2026-12-28 | No `LICENSE` file until the university IP policy is answered. The roadmap now says so, instead of "use an MIT license". The MIT plan from 2026-12-27 stands. | The developer chose to wait. Until then the public code carries no reuse permission, which is accepted for now. |
 | 2026-12-28 | Use `ruff format` as well as `ruff check`. Run both before each commit. | One fixed layout, so commits show only real changes |
 | 2026-12-28 | The dataset's revision and match split live in `configs/datasets/soccertrack-v2.yaml`, not only in the docs. Docs link to the file. | A test can check that test matches never reach training or tuning, and docs and code can't drift apart |
 | 2026-12-28 | Derived data is nested by dataset and revision: `data/derived/<dataset>/<revision>/`. | Every derived file can be traced to the data revision it came from |
@@ -30,8 +33,8 @@
 | 2026-12-28 | Run ID format is `YYYYMMDD-HHMM-short-name`, lowercase with hyphens, for example `20270105-1432-gs-baseline`. It replaces the output name `<date>-<short-name>` and the unset format above. A run must refuse to write into an existing run folder. | The ID sorts by time and stays readable in file lists. The minute and the name make a collision very unlikely, and the refusal rule makes one harmless. The commit goes in the config, not in the ID. |
 | 2026-12-28 | Each dataset has its own document in `docs/data/datasets/<name>.md`, using `dataset-template.md`. | Team footage will have different formats, permissions and traps, so one file would mix datasets and make it easy to apply the wrong trap list |
 | 2026-12-28 | Tests mirror the layout of `src/soccercv/`, and made-up fixtures go in `tests/fixtures/`. Both are created with the code they test. | Loader tests need small sample annotations, and the data rules forbid committing real ones |
-| Package folders are created when the code that needs them is written. The layout is planned in `architecture.md`, not as empty folders. The first new folder is the SoccerTrack loader, in week 2. | Follows `src/CLAUDE.md`, which says not to create empty modules in advance |
-| `docs/development/architecture.md` is the single description of the folder layout. `CLAUDE.md` and `README.md` link to it instead of repeating it. | One place to update, so the copies can't drift apart |
+| 2026-12-28 | Package folders are created when the code that needs them is written. The layout is planned in `architecture.md`, not as empty folders. The first new folder is the SoccerTrack loader, in week 2. | Follows `src/CLAUDE.md`, which says not to create empty modules in advance |
+| 2026-12-28 | `docs/development/architecture.md` is the single description of the folder layout. `CLAUDE.md` and `README.md` link to it instead of repeating it. | One place to update, so the copies can't drift apart |
 | Carried over | No pose estimation for now | Not needed for either output |
 
 ## Open questions
@@ -45,5 +48,4 @@
 | Access and permission for team footage | Testing transfer | Team and supervisor |
 | Which open-source models to try first | First experiment | Developer |
 | Does the university IP policy allow releasing this code under MIT? | Adding the `LICENSE` file | Supervisor or university policy |
-| Does the supervisor agree with the provisional split? Which match IDs are M2, M7, M9 and M10? | Every reported metric | Supervisor, then the downloaded files |
 | Where may a 145 GB download run: login node, data-transfer node or Slurm job? | Goal 3 of the sprint | Cluster support |

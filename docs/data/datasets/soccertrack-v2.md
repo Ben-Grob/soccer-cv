@@ -30,12 +30,9 @@ Checked 2026-12-19 against the paper, the GitHub docs and the public file listin
 - **The ball track leaks event labels.** The ball moves in straight lines between anchors, most of which are annotated events. Report event results with and without it.
 
 ## Split
-Released by the authors, by match:
-- **Test:** M7 and M9. By ID order these should be 128057 and 132831, the pair used in the repo's evaluation examples. Confirm this before use.
-- **Validation:** M2 and M10, in the single-split protocol.
-- **Train:** the other six.
+We use the authors' split from their baseline config (`baselines/gsr/config.yaml`, commit `a752d29`). The match IDs live in [configs/datasets/soccertrack-v2.yaml](../../../configs/datasets/soccertrack-v2.yaml), which is the source for code and tests. Do not copy them from here.
 
-The authors' baseline config (`baselines/gsr/config.yaml`, commit `a752d29`) differs: validation is 118578 alone, and seven matches are used for training. The test pair is the same. We use the paper's split, provisionally (see `decisions.md`).
+The paper's labels (M2, M7, M9, M10) are not mapped to match IDs, and we don't use them.
 
 The headline event results use a separate five-fold protocol. Always say which one was used.
 

@@ -27,7 +27,7 @@ tests/                           pytest tests, one folder per src folder, with m
 configs/
   paths.example.yaml             template for paths.local.yaml
   paths.local.yaml               this machine, ignored by Git
-  datasets/soccertrack-v2.yaml   pinned revision and match split (added once the revision is pinned)
+  datasets/soccertrack-v2.yaml   match split, and revision (TBD until pinned)
   experiments/                   one file per run, named by its run ID
 scripts/                         thin command-line entry points
 slurm/                           cluster job scripts

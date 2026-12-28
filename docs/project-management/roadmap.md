@@ -24,9 +24,9 @@ If time runs short, first cut the overlay in goal 5 to one first-half clip, then
 The layout is kept in one place: [architecture.md](../development/architecture.md#storage-layout-on-clipper). The real path goes in `hpc.local.md` and `configs/paths.local.yaml`, never in this file.
 
 ### Week 1, December 28 to January 3: setup and data (about 15 h)
-- [ ] Finalize the folder structure, commit pending edits, create the GitHub repo and push. Use an MIT license. (1 h)
+- [ ] Finalize the folder structure, commit pending edits, create the GitHub repo and push. Add the `LICENSE` file only once the university IP policy is confirmed (see `decisions.md`). (1 h)
 - [ ] Ask cluster support for the Slurm account, GPU limits, and where a 145 GB download should run. (0.5 h)
-- [ ] Mac: free up disk space, install Miniforge, build the environment, run `pytest`. (2 h)
+- [x] Mac: free up disk space, install Miniforge, build the environment, run `pytest`. (2 h) Done 2026-12-28: `pytest` and `ruff check .` pass on the Mac; `ruff format --check .` passes.
 - [ ] Clipper: create the storage layout, clone the repo, build the environment in `envs/`, and write `paths.local.yaml` and `hpc.local.md`. (2.5 h)
 - [ ] Clipper: an approved short GPU job confirms that PyTorch sees the GPU. (1 h)
 - [ ] Approved download of the full dataset, pinned to one revision, run where cluster support advises. Record the revision. Start it early so the transfer runs while other tasks continue. (2 h of hands-on time)
