@@ -37,6 +37,9 @@
 | 2026-12-28 | `docs/development/architecture.md` is the single description of the folder layout. `CLAUDE.md` and `README.md` link to it instead of repeating it. | One place to update, so the copies can't drift apart |
 | 2026-12-29 | The authors' repo is also cloned on Clipper, at `reference/SoccerTrack-v2/` beside the repo, so it can be run there for practice as well as for the sprint's identity tests. Replaces the 2026-12-29 row that put it inside the repo folder. | The developer wants the authors' code on Clipper without nesting one Git repo inside another |
 | 2026-12-29 | On Clipper, only `reference/` (the authors' clone, its own Git repo) sits beside `soccer-cv/`, outside the repo. `data/`, `outputs/`, `cache/` and `envs/` stay inside `soccer-cv/` and are git-ignored. Replaces the earlier 2026-12-29 row that moved `data/` and `outputs/` out. | Matches the authors' repo, which keeps `data/` and `outputs/` inside its clone and ignores them. Only nested repos need to sit outside. |
+| 2026-12-29 | Use the project's Slurm account for GPU jobs, provisionally, pending the supervisor's check on or about 2027-01-05. Not the course allocation. | The project account matches the project folder, and is allowed on every GPU partition. Our fair share is full with no usage. The `class` partition is closed to us, and the course allocation is for coursework. Another user also draws on the project account, and the allocation size is unknown. Account names and usernames are in `hpc.local.md`. |
+| 2026-12-29 | Use a CUDA 12 PyTorch build for now, so one environment runs on every GPU type, including the V100S (`cuda12` nodes). Pin the PyTorch version in `environment.yml` once chosen. Revisit if CUDA 12 starts to limit us. | A CUDA 12 build also runs on the `cuda13` nodes, since newer drivers run older builds. A CUDA 13 build would leave the V100S unused. PyTorch's recent releases differ little for our current work, so the cost of the older build is small. Volta support ends in PyTorch's CUDA 12.6 build at 2.15 (see the PyTorch notice). |
+| 2026-12-29 | Accept the world-writable project root on Clipper (`drwxrwsrwx`). No support request is needed. `soccer-cv/` and everything inside it stay group-only. | The developer judges the risk acceptable. Residual risk: anyone with a Clipper login can rename or delete items in the project root, including `soccer-cv/`. The code is on GitHub. Outputs have no backup, so copy anything important. |
 | Carried over | No pose estimation for now | Not needed for either output |
 
 ## Open questions
@@ -45,7 +48,7 @@
 | Milestones, scope and deliverables for next semester | Roadmap | Supervisor |
 | Final research question | Experiment design | Developer and supervisor |
 | Purge rules for the project folder, and whether any backups exist | Keeping outputs safe | Cluster support |
-| Which Slurm account covers GPU jobs (`bobeldyd` or `cis67701`), GPU limits per partition, and whether `class` and `scavenger` are open to us. Partitions are now known, see `hpc.local.md`. | First job | Cluster support |
+| Is the project account confirmed as the GPU account (provisional, see 2026-12-29)? What is its allocation size, and who is the other user on it? | First job | Supervisor (confirm), cluster support (allocation) |
 | Whether Claude Code may run on login nodes | Working remotely | Cluster support |
 | Access and permission for team footage | Testing transfer | Team and supervisor |
 | Which open-source models to try first | First experiment | Developer |

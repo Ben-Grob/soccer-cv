@@ -21,11 +21,12 @@ Everything below was seen in one login session. It is not policy and not an allo
 | Scratch or project storage | Data, checkpoints, outputs |
 
 ## Confirm before the first job
-- [ ] Which project folder to use, and who owns it
-- [ ] Where large data should go, the quota, and whether files are purged
-- [ ] Slurm account and allowed partitions
-- [ ] CPU, memory, GPU and time limits
-- [ ] GPU types available, and the CUDA version they support
+- [x] Which project folder to use, and who owns it
+- [ ] Where large data should go, the quota, and whether files are purged (location set; quota and purge rules open)
+- [x] Slurm account and allowed partitions (partitions confirmed; account provisional, see `decisions.md`)
+- [x] CPU, memory, GPU and time limits (confirmed per partition)
+- [x] GPU types available
+- [ ] CUDA version each GPU type supports (admin tags only; check the driver in an approved job)
 - [ ] Whether Claude Code may run on login nodes
 - [ ] Rules for storing footage of identifiable players
 

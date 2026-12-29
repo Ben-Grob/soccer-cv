@@ -24,14 +24,14 @@ If time runs short, first cut the overlay in goal 5 to one first-half clip, then
 The layout is kept in one place: [architecture.md](../development/architecture.md#storage-layout-on-clipper). The real path goes in `hpc.local.md` and `configs/paths.local.yaml`, never in this file.
 
 ### Week 1, December 28 to January 3: setup and data (about 15 h)
-- [ ] Finalize the folder structure, commit pending edits, create the GitHub repo and push. Add the `LICENSE` file only once the university IP policy is confirmed (see `decisions.md`). (1 h)
-- [ ] Ask cluster support for the Slurm account, GPU limits, and where a 145 GB download should run. (0.5 h)
+- [x] Finalize the folder structure, commit pending edits, create the GitHub repo and push. Add the `LICENSE` file only once the university IP policy is confirmed (see `decisions.md`). (1 h) Done 2026-12-29: pending edits committed and pushed. `LICENSE` still waits for the IP policy.
+- [ ] Ask cluster support for the Slurm account, GPU limits, and where a 145 GB download should run. (0.5 h) Progress 2026-12-29: account and GPU limits are known from the cluster output (see `hpc.local.md`). The download location is still open. The email to support is deferred to a later session.
 - [x] Mac: free up disk space, install Miniforge, build the environment, run `pytest`. (2 h) Done 2026-12-28: `pytest` and `ruff check .` pass on the Mac; `ruff format --check .` passes.
-- [ ] Clipper: create the storage layout, clone the repo, build the environment in `envs/`, and write `paths.local.yaml` and `hpc.local.md`. (2.5 h)
+- [ ] Clipper: create the storage layout, clone the repo, build the environment in `envs/`, and write `paths.local.yaml` and `hpc.local.md`. (2.5 h) Progress 2026-12-29: storage folders and the repo clone are in place, and `hpc.local.md` is written. Still open: the environment build (waits for the PyTorch pin) and checking `paths.local.yaml`.
 - [ ] Clipper: an approved short GPU job confirms that PyTorch sees the GPU. (1 h)
 - [ ] Approved download of the full dataset, pinned to one revision, run where cluster support advises. Record the revision. Start it early so the transfer runs while other tasks continue. (2 h of hands-on time)
 - [ ] Check the files against the traps. In particular, check second-half event times on 117093 (trap 3), check whether match 132831 has been fixed (trap 7), and see whether `mot/` holds four-minute clips or full halves. (3 h)
-- [ ] Clone the authors' repo into `reference/`, run `uv sync`, and run their two identity tests on the real labels. (2 h)
+- [ ] Clone the authors' repo into `reference/`, run `uv sync`, and run their two identity tests on the real labels. (2 h) Progress 2026-12-29: clone is in `reference/` on Clipper, and the Mac copy's tests were read. Deferred to a later session: `uv sync` and the tests, which need the real labels.
 - [ ] Buffer. (1 h)
 
 **Checkpoint, January 3:** if Clipper storage or the Slurm account isn't sorted out, continue on the Mac with the labels and one of the dataset's four-minute clips. Limit the tracker run to a few seconds of video.
@@ -66,11 +66,11 @@ Areas already agreed to be worthwhile: improving tracking accuracy, and measurin
 
 1. **Workspace**
    - [x] Repo scaffold
-   - [ ] GitHub repository
-   - [ ] Conda environment works on the Mac
+   - [x] GitHub repository
+   - [x] Conda environment works on the Mac
    - [ ] Repo and environment work on the cluster
 2. **Data**
-   - [ ] Cluster storage confirmed and laid out
+   - [x] Cluster storage confirmed and laid out
    - [ ] SoccerTrack v2 access accepted on Hugging Face
    - [ ] One match downloaded, and the traps in `../data/datasets/soccertrack-v2.md` checked against it
    - [ ] Full dataset on the cluster
