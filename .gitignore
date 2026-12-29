@@ -12,6 +12,8 @@
 /wandb/
 /mlruns/
 /logs/
+/cache/
+/envs/
 slurm-*.out
 slurm-*.err
 

@@ -45,13 +45,16 @@ docs/
 
 The real path goes in `hpc.local.md` and `configs/paths.local.yaml`, never in the repo. The project has no backups, so copy any output worth keeping somewhere else.
 
+On Clipper, the project folder holds the repo clone and, beside it, the authors' clone. The authors' clone is a separate Git repository, so it sits outside ours. Everything else, including data, outputs, cache and environments, lives inside the repo folder and is git-ignored, as the authors do with their own `data/` and `outputs/`. On the Mac there is no `envs/` or `cache/` folder; data paths come from `paths.local.yaml`.
+
 ```
-<project folder>/soccer-cv/
-├── data/                                   data_root
-│   ├── soccertrack-v2/<revision>/          downloaded files, read-only
-│   └── derived/soccertrack-v2/<revision>/  anything computed from the data: clips, frames, caches
-├── outputs/                                output_root: one folder per run, named by run ID (e.g. 20270105-1432-gs-baseline)
-├── cache/huggingface/                      HF_HOME, so downloads don't fill the 50 GB home folder
-├── envs/                                   conda environments, also kept out of home
-└── reference/SoccerTrack-v2/               the authors' code, with its own uv environment
+<project folder>/
+├── reference/SoccerTrack-v2/               the authors' clone, with its own uv environment (its own Git repo, outside ours)
+└── soccer-cv/                              this repo (Git)
+    ├── data/                               data_root (git-ignored)
+    │   ├── soccertrack-v2/<revision>/      downloaded files, read-only
+    │   └── derived/soccertrack-v2/<revision>/  anything computed from the data: clips, frames, caches
+    ├── outputs/                            output_root (git-ignored): one folder per run, named by run ID (e.g. 20270105-1432-gs-baseline)
+    ├── cache/huggingface/                  HF_HOME, so downloads don't fill the 50 GB home folder (git-ignored)
+    └── envs/                               conda environments, kept out of home (git-ignored)
 ```

@@ -35,6 +35,8 @@
 | 2026-12-28 | Tests mirror the layout of `src/soccercv/`, and made-up fixtures go in `tests/fixtures/`. Both are created with the code they test. | Loader tests need small sample annotations, and the data rules forbid committing real ones |
 | 2026-12-28 | Package folders are created when the code that needs them is written. The layout is planned in `architecture.md`, not as empty folders. The first new folder is the SoccerTrack loader, in week 2. | Follows `src/CLAUDE.md`, which says not to create empty modules in advance |
 | 2026-12-28 | `docs/development/architecture.md` is the single description of the folder layout. `CLAUDE.md` and `README.md` link to it instead of repeating it. | One place to update, so the copies can't drift apart |
+| 2026-12-29 | The authors' repo is also cloned on Clipper, at `reference/SoccerTrack-v2/` beside the repo, so it can be run there for practice as well as for the sprint's identity tests. Replaces the 2026-12-29 row that put it inside the repo folder. | The developer wants the authors' code on Clipper without nesting one Git repo inside another |
+| 2026-12-29 | On Clipper, only `reference/` (the authors' clone, its own Git repo) sits beside `soccer-cv/`, outside the repo. `data/`, `outputs/`, `cache/` and `envs/` stay inside `soccer-cv/` and are git-ignored. Replaces the earlier 2026-12-29 row that moved `data/` and `outputs/` out. | Matches the authors' repo, which keeps `data/` and `outputs/` inside its clone and ignores them. Only nested repos need to sit outside. |
 | Carried over | No pose estimation for now | Not needed for either output |
 
 ## Open questions
@@ -43,7 +45,7 @@
 | Milestones, scope and deliverables for next semester | Roadmap | Supervisor |
 | Final research question | Experiment design | Developer and supervisor |
 | Purge rules for the project folder, and whether any backups exist | Keeping outputs safe | Cluster support |
-| Slurm account, partitions and GPU limits | First job | Cluster support |
+| Which Slurm account covers GPU jobs (`bobeldyd` or `cis67701`), GPU limits per partition, and whether `class` and `scavenger` are open to us. Partitions are now known, see `hpc.local.md`. | First job | Cluster support |
 | Whether Claude Code may run on login nodes | Working remotely | Cluster support |
 | Access and permission for team footage | Testing transfer | Team and supervisor |
 | Which open-source models to try first | First experiment | Developer |
