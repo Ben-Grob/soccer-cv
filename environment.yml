@@ -1,12 +1,15 @@
-# Conda environment for the Mac and the cluster. Holds the things pip cannot
-# install well: Python itself, PyTorch, and the video libraries.
+# Conda environment for the Mac and the cluster. Holds Python itself, the video
+# libraries, and the pinned PyTorch (installed through pip below).
 # Python packages the code imports are listed in pyproject.toml, and this file
 # installs them with "pip install -e .[dev]" at the end.
 #   conda env create -f environment.yml
 #   conda activate soccer-cv
-# PyTorch comes from conda-forge, which picks a CPU/Metal or CUDA build for the
-# machine it is solved on. See docs/development/setup.md before creating it on
-# a cluster login node, which may have no visible GPU.
+# PyTorch is installed with pip, not conda-forge, so the version is pinned here
+# and the CUDA build is chosen by the index. Linux gets the CUDA 12.6 build from
+# PyTorch's own index, which still supports Volta (V100S) GPUs. The Mac gets the
+# PyPI build. The extra index is ignored on the Mac, which has no wheels there.
+# See docs/project-management/decisions.md (2027-01-01) before changing these.
+# Create it on a cluster login node only if docs/development/setup.md allows.
 name: soccer-cv
 channels:
   - conda-forge
@@ -17,9 +20,10 @@ dependencies:
   # Video and vision
   - ffmpeg
   - opencv
-  - pytorch
-  - torchvision
   # Notebooks
   - jupyterlab
   - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu126
+      - torch==2.14.1
+      - torchvision==0.29.1
       - -e .[dev]

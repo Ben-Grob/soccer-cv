@@ -36,6 +36,8 @@ The layout is kept in one place: [architecture.md](../development/architecture.m
 
 **Checkpoint, January 3:** if Clipper storage or the Slurm account isn't sorted out, continue on the Mac with the labels and one of the dataset's four-minute clips. Limit the tracker run to a few seconds of video.
 
+**Clipper maintenance, January 5 at 00:00 to January 7 (end time not yet confirmed).** Clipper is unavailable for the whole window, and jobs that run into it are cancelled. Finish anything that must run on the cluster before January 5, and plan Mac-only work for January 5 to 7.
+
 ### Week 2, January 4 to 10: labels, authors' models, proposal (about 15 h)
 - [ ] Write the loader for positions and events, with tests for frame numbers, second-half times and pitch coordinates. The authors' MIT-licensed loader can be adapted, with attribution. (4 h)
 - [ ] Draw the labels on a 30-second clip and on a small pitch map. Check a second-half clip too. (3 h)

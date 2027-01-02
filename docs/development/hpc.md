@@ -30,6 +30,17 @@ Everything below was seen in one login session. It is not policy and not an allo
 - [ ] Whether Claude Code may run on login nodes
 - [ ] Rules for storing footage of identifiable players
 
+## Submitting jobs
+Observed from the GVSU Clipper knowledge base (`Using GPUs on Clipper`, `Clipper Changelog`), 2027-01-01. Check against the live cluster before relying on it.
+- Every job needs `--account`. This has been required since the August 2026 release.
+- GPU jobs must name the GPU type, with `--gpus-per-node=<type>:<count>`. The types are `tesla_v100s`, `quadro_rtx_8000` and `nvidia_h100_nvl`. A generic `--gres=gpu:N` request is probably rejected now, but the KB doesn't say so directly.
+- Always pass `--time`. The default is 5 minutes.
+- Defaults: 4 GB of memory per core, and 4 CPU cores per GPU. A job with one GPU gets at most half the host's cores and memory.
+- Debug partitions (`debug-cpu`, `debug-gpu`, `debug-bigmem`) have a 30-minute limit. On `debug-gpu`, the QOS allows one job at a time, 8 CPUs and 1 GPU. `short-*` partitions have 4 hours. `cpu`, `gpu` and `bigmem` have 5 days.
+- `class` accepts only the course account. Leave it alone.
+- Jobs that run into a maintenance window are queued and cancelled. Check the IT status page before submitting a long job.
+- The login node has per-user limits, so heavy work goes in a job.
+
 ## Inspection commands
 ```bash
 module avail
