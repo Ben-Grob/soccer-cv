@@ -1,4 +1,5 @@
 # Copy to configs/paths.local.yaml (ignored by Git) and edit for this machine.
-# Both folders must be absolute paths outside the repository.
+# Both folders must be absolute paths. On Clipper they sit inside the repo folder,
+# which Git ignores (see docs/project-management/decisions.md, 2026-12-29).
 data_root: /absolute/path/to/soccer-cv-storage/data
 output_root: /absolute/path/to/soccer-cv-storage/outputs

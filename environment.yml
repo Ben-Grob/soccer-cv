@@ -9,7 +9,7 @@
 # PyTorch's own index, which still supports Volta (V100S) GPUs. The Mac gets the
 # PyPI build. The extra index is ignored on the Mac, which has no wheels there.
 # See docs/project-management/decisions.md (2027-01-01) before changing these.
-# Create it on a cluster login node only if docs/development/setup.md allows.
+# On the cluster, build it as a batch job, not on the login node (see setup.md).
 name: soccer-cv
 channels:
   - conda-forge
