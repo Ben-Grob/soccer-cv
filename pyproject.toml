@@ -28,6 +28,10 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+# Ruff lints every .py file under the folder it runs from. On Clipper the conda
+# environment lives in envs/ inside the repo, and the data, cache and outputs
+# sit there too. These folders hold installed packages or data, not our code.
+extend-exclude = ["envs", "cache", "outputs", "data", "reference"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
