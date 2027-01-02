@@ -25,11 +25,11 @@ The layout is kept in one place: [architecture.md](../development/architecture.m
 
 ### Week 1, December 28 to January 3: setup and data (about 15 h)
 - [x] Finalize the folder structure, commit pending edits, create the GitHub repo and push. Add the `LICENSE` file only once the university IP policy is confirmed (see `decisions.md`). (1 h) Done 2026-12-29: pending edits committed and pushed. `LICENSE` still waits for the IP policy.
-- [ ] Ask cluster support for the Slurm account, GPU limits, and where a 145 GB download should run. (0.5 h) Progress 2026-12-29: account and GPU limits are known from the cluster output (see `hpc.local.md`). The download location is still open. The email to support is deferred to a later session.
+- [ ] Ask cluster support for the Slurm account, GPU limits, and where a 145 GB download should run. (0.5 h) Progress 2026-12-29: account and GPU limits are known from the cluster output (see `hpc.local.md`). Progress 2026-12-31: the download route is tested on Barge (see `decisions.md`), so the location question is largely answered. The email to support is deferred to a later session.
 - [x] Mac: free up disk space, install Miniforge, build the environment, run `pytest`. (2 h) Done 2026-12-28: `pytest` and `ruff check .` pass on the Mac; `ruff format --check .` passes.
 - [ ] Clipper: create the storage layout, clone the repo, build the environment in `envs/`, and write `paths.local.yaml` and `hpc.local.md`. (2.5 h) Progress 2026-12-29: storage folders and the repo clone are in place, and `hpc.local.md` is written. Still open: the environment build (waits for the PyTorch pin) and checking `paths.local.yaml`.
 - [ ] Clipper: an approved short GPU job confirms that PyTorch sees the GPU. (1 h)
-- [ ] Approved download of the full dataset, pinned to one revision, run where cluster support advises. Record the revision. Start it early so the transfer runs while other tasks continue. (2 h of hands-on time)
+- [x] Approved download of the full dataset, pinned to one revision, run where cluster support advises. Record the revision. Start it early so the transfer runs while other tasks continue. (2 h of hands-on time) Done 2026-12-31: downloaded on Barge to `data/soccertrack-v2/325bd4c57ee8e135ab652f3921d274526ada496b/`. All 197 files are present and match the listing's sizes (144.8 GB). The trap checks are still open. Elapsed time was not recorded.
 - [ ] Check the files against the traps. In particular, check second-half event times on 117093 (trap 3), check whether match 132831 has been fixed (trap 7), and see whether `mot/` holds four-minute clips or full halves. (3 h)
 - [ ] Clone the authors' repo into `reference/`, run `uv sync`, and run their two identity tests on the real labels. (2 h) Progress 2026-12-29: clone is in `reference/` on Clipper, and the Mac copy's tests were read. Deferred to a later session: `uv sync` and the tests, which need the real labels.
 - [ ] Buffer. (1 h)
@@ -71,9 +71,9 @@ Areas already agreed to be worthwhile: improving tracking accuracy, and measurin
    - [ ] Repo and environment work on the cluster
 2. **Data**
    - [x] Cluster storage confirmed and laid out
-   - [ ] SoccerTrack v2 access accepted on Hugging Face
+   - [x] SoccerTrack v2 access accepted on Hugging Face (done 2026-12-31, confirmed from Barge with a token)
    - [ ] One match downloaded, and the traps in `../data/datasets/soccertrack-v2.md` checked against it
-   - [ ] Full dataset on the cluster
+   - [x] Full dataset on the cluster (done 2026-12-31, all 197 files checked against the listing)
 3. **First look**
    - [ ] Authors' identity tests pass on the real labels
    - [ ] Loader for game state and events, with tests
